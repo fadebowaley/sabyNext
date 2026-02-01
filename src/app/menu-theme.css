@@ -1,0 +1,140 @@
+:root {
+  --saby-blue-black: #0b1a2b;
+  --saby-blue-black-dark: #0a1422;
+  --saby-blue-light: #6fa7ff;
+  --saby-dropdown-test: #ffffff;
+}
+
+/* Desktop header + dropdown */
+.top-0.z-50.fixed {
+  background: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(11, 26, 43, 0.12) !important;
+}
+
+/* Ensure desktop nav wrapper uses white even if bg-white class is present */
+.top-0.z-50.fixed .flex.justify-between.items-center.gap-4.bg-white.py-3 {
+  background: #ffffff !important;
+}
+
+.top-0.z-50.fixed a,
+.top-0.z-50.fixed div {
+  color: var(--saby-blue-black);
+}
+
+.top-0.z-50.fixed a:hover {
+  color: var(--saby-blue-black-dark);
+}
+
+.top-0.z-50.fixed .lucide {
+  stroke: var(--saby-blue-black);
+}
+
+.top-0.z-50.fixed .bg-white {
+  background: var(--saby-dropdown-test) !important;
+  border-color: rgba(11, 26, 43, 0.12) !important;
+}
+
+/* Allow hover effects on dropdown items - override bg-white for hover state */
+.top-0.z-50.fixed .dropdown-container a.group.bg-white:hover,
+.top-0.z-50.fixed .dropdown-container a.group:hover,
+.top-0.z-50.fixed .dropdown-container .group:hover {
+  background: #f3f4f6 !important;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
+  transition: background-color 0.2s ease-out, box-shadow 0.2s ease-out !important;
+}
+
+/* Mobile menu hover effects */
+.lg\:hidden a.group.bg-white:hover,
+.lg\:hidden a.group:hover,
+.lg\:hidden .group:hover {
+  background: #f3f4f6 !important;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
+  transition: background-color 0.2s ease-out, box-shadow 0.2s ease-out !important;
+}
+
+.top-0.z-50.fixed .hover\:bg-primary\/5:hover {
+  background: rgba(11, 26, 43, 0.06) !important;
+}
+
+.top-0.z-50.fixed .text-text {
+  color: var(--saby-blue-black) !important;
+}
+
+.top-0.z-50.fixed .border-text {
+  border-color: rgba(11, 26, 43, 0.25) !important;
+}
+
+.top-0.z-50.fixed .bg-primary {
+  background-color: #2f6bff !important;
+  color: #ffffff !important;
+}
+
+.top-0.z-50.fixed .bg-primaryHover {
+  background-color: #2558d6 !important;
+  color: #ffffff !important;
+}
+
+.top-0.z-50.fixed img[alt$="icon"] {
+  background: rgba(11, 26, 43, 0.06);
+  border-radius: 10px;
+}
+
+/* Mobile header + hamburger (blue/black icon, black text on white) */
+.lg\:hidden {
+  background: #ffffff !important;
+}
+
+.lg\:hidden .bg-white {
+  background: #ffffff !important;
+}
+
+.lg\:hidden a,
+.lg\:hidden div,
+.lg\:hidden button {
+  color: var(--saby-blue-black) !important;
+}
+
+.lg\:hidden .lucide-menu {
+  stroke: var(--saby-blue-black) !important;
+}
+
+/* Homepage hero buttons: primary blue, secondary black */
+.mt-\[4\.25rem\]
+  .w-full.flex.flex-row.bg-bgWhite
+  .flex.flex-wrap.gap-4
+  a.bg-primary {
+  background-color: #2f6bff !important;
+  color: #ffffff !important;
+}
+
+.mt-\[4\.25rem\]
+  .w-full.flex.flex-row.bg-bgWhite
+  .flex.flex-wrap.gap-4
+  button.bg-text {
+  background-color: #0b1a2b !important;
+  color: #ffffff !important;
+}/* Homepage left list buttons: black text */
+.mt-\[4\.25rem\] .w-full.max-w-\[1241px\] .w-full.bg-transparent {
+  color: #0b1a2b !important;
+}
+
+/* Login outline button (desktop + mobile) */
+.top-0.z-50.fixed a.border-text,
+.lg\:hidden a.border-text {
+  border-color: var(--saby-blue-black) !important;
+  color: var(--saby-blue-black) !important;
+  background: transparent !important;
+}
+
+/* Primary CTA (desktop + mobile) */
+.top-0.z-50.fixed a.bg-primary,
+.lg\:hidden a.bg-primary {
+  background-color: #2f6bff !important;
+  color: #ffffff !important;
+}
+
+.top-0.z-50.fixed a.bg-primaryHover,
+.lg\:hidden a.bg-primaryHover {
+  background-color: #2558d6 !important;
+  color: #ffffff !important;
+}

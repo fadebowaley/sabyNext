@@ -1,0 +1,422 @@
+'use client';
+
+import { useState, useEffect } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import {
+  CHECKOUT_UI,
+  CODE_SNIPPET,
+  ECOMMERCE_STORE,
+  ECOMMERCE_CODE_SNIPPET,
+  PAYMENT_LINK_UI,
+  PAYMENT_LINK_CODE_SNIPPET,
+} from './paymentGatewayHero.constants';
+
+interface VisualSlide {
+  id: string;
+  component: React.ReactNode;
+}
+
+export default function GatewayHeroVisual() {
+  const prefersReducedMotion = useReducedMotion();
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  // Auto-advance slides every 4 seconds
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+    
+    const interval = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % 3);
+    }, 4000);
+
+    return () => clearInterval(interval);
+  }, [prefersReducedMotion]);
+
+  const cardVariants = {
+    hidden: {
+      opacity: 0,
+      scale: prefersReducedMotion ? 1 : 0.98,
+      y: prefersReducedMotion ? 0 : 20,
+    },
+    visible: {
+      opacity: 1,
+      scale: 1,
+      y: 0,
+      transition: {
+        duration: 0.6,
+        ease: [0.22, 1, 0.36, 1],
+      },
+    },
+  };
+
+  const codeOverlayVariants = {
+    hidden: {
+      opacity: 0,
+      x: prefersReducedMotion ? 0 : 20,
+    },
+    visible: {
+      opacity: 1,
+      x: 0,
+      transition: {
+        duration: 0.6,
+        delay: 0.3,
+        ease: [0.22, 1, 0.36, 1],
+      },
+    },
+  };
+
+  const slideVariants = {
+    enter: (direction: number) => ({
+      x: direction > 0 ? 300 : -300,
+      opacity: 0,
+    }),
+    center: {
+      zIndex: 1,
+      x: 0,
+      opacity: 1,
+    },
+    exit: (direction: number) => ({
+      zIndex: 0,
+      x: direction < 0 ? 300 : -300,
+      opacity: 0,
+    }),
+  };
+
+  // Slide 1: Payment Checkout Form
+  const CheckoutSlide = () => (
+    <div className="relative w-full">
+      <motion.div
+        variants={cardVariants}
+        initial="hidden"
+        animate="visible"
+        className="relative bg-white rounded-2xl shadow-xl p-6 md:p-8"
+        style={{
+          boxShadow: '0 8px 24px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.05)',
+        }}
+      >
+        <div className="flex items-center justify-between mb-6">
+          <div className="flex items-center gap-2">
+            <div className="w-10 h-10 bg-orange-500 rounded-lg flex items-center justify-center">
+              <span className="text-white font-bold text-body-sm">S</span>
+            </div>
+            <div>
+              <div className="text-gray-900 font-bold text-body-sm">squad</div>
+              <div className="text-gray-500 text-meta">By GTCO</div>
+            </div>
+          </div>
+          <div className="text-right">
+            <div className="text-gray-700 text-body-sm">{CHECKOUT_UI.user.email}</div>
+            <div className="text-green-600 font-semibold text-body-sm">
+              {CHECKOUT_UI.user.balance}
+            </div>
+          </div>
+        </div>
+        <div className="flex items-center gap-4 mb-6 border-b border-gray-200">
+          {CHECKOUT_UI.tabs.map((tab) => (
+            <button
+              key={tab}
+              className={`pb-3 text-body-sm font-medium transition-colors ${
+                tab === CHECKOUT_UI.activeTab
+                  ? 'text-gray-900 border-b-2 border-gray-900'
+                  : 'text-gray-500'
+              }`}
+            >
+              {tab}
+            </button>
+          ))}
+        </div>
+        <div className="space-y-4 mb-6">
+          <div>
+            <label className="block text-gray-600 text-meta mb-2 uppercase">
+              {CHECKOUT_UI.form.cardNumber.label}
+            </label>
+            <input
+              type="text"
+              placeholder={CHECKOUT_UI.form.cardNumber.placeholder}
+              className="w-full px-4 py-3 border border-gray-300 rounded-lg text-body-sm"
+              readOnly
+            />
+          </div>
+          <div>
+            <label className="block text-gray-600 text-meta mb-2 uppercase">
+              {CHECKOUT_UI.form.cardExpiry.label}
+            </label>
+            <input
+              type="text"
+              placeholder={CHECKOUT_UI.form.cardExpiry.placeholder}
+              className="w-full px-4 py-3 border border-gray-300 rounded-lg text-body-sm"
+              readOnly
+            />
+          </div>
+        </div>
+        <button
+          className="w-full bg-gray-200 text-gray-700 font-medium py-3 px-6 rounded-lg text-body-sm"
+          disabled
+        >
+          {CHECKOUT_UI.payButton.text}
+        </button>
+      </motion.div>
+      <motion.div
+        variants={codeOverlayVariants}
+        initial="hidden"
+        animate="visible"
+        className="absolute top-1/2 right-0 -translate-y-1/2 translate-x-4 md:translate-x-8 bg-gray-900 rounded-lg shadow-2xl p-4 md:p-5 w-full max-w-sm z-10"
+      >
+        <div className="flex items-center gap-2 mb-3">
+          <div className="flex gap-1.5">
+            <div className="w-3 h-3 rounded-full bg-red-500"></div>
+            <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
+            <div className="w-3 h-3 rounded-full bg-green-500"></div>
+          </div>
+        </div>
+        <div className="space-y-3">
+          <pre className="text-body-sm font-mono text-green-400">
+            <code>
+              {CODE_SNIPPET.lines.map((line, index) => (
+                <div key={index} className={line === '' ? 'h-2' : ''}>
+                  {line}
+                </div>
+              ))}
+            </code>
+          </pre>
+          <div className="pt-3 border-t border-gray-700">
+            <div className="text-meta text-gray-400 mb-2">{CODE_SNIPPET.console.title}</div>
+            <pre className="text-body-sm font-mono text-gray-300">
+              <code>
+                {CODE_SNIPPET.console.lines.map((line, index) => (
+                  <div key={index}>{line}</div>
+                ))}
+              </code>
+            </pre>
+          </div>
+        </div>
+      </motion.div>
+    </div>
+  );
+
+  // Slide 2: E-commerce Storefront
+  const EcommerceSlide = () => (
+    <div className="relative w-full">
+      <motion.div
+        variants={cardVariants}
+        initial="hidden"
+        animate="visible"
+        className="relative bg-gray-50 rounded-2xl shadow-xl p-4 md:p-6 overflow-hidden"
+        style={{
+          boxShadow: '0 8px 24px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.05)',
+        }}
+      >
+        {/* Store Header */}
+        <div className="flex items-center justify-between mb-4 pb-4 border-b border-gray-200">
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-500 rounded-lg flex items-center justify-center">
+              <span className="text-white font-bold text-meta">L</span>
+            </div>
+            <div className="text-gray-900 font-bold text-body-sm">{ECOMMERCE_STORE.storeName}</div>
+          </div>
+        </div>
+
+        {/* Product Grid */}
+        <div className="grid grid-cols-2 gap-3 mb-4">
+          {ECOMMERCE_STORE.products.map((product, index) => (
+            <div
+              key={index}
+              className="bg-white rounded-lg p-3 shadow-sm border border-gray-100"
+            >
+              <div className="w-full h-24 bg-gradient-to-br from-blue-100 to-blue-200 rounded mb-2 flex items-center justify-center">
+                <span className="text-gray-600 text-meta">Product</span>
+              </div>
+              <div className="text-gray-900 font-semibold text-body-sm mb-1 truncate">
+                {product.name}
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-gray-700 font-medium text-body-sm">{product.price}</span>
+                <button className="w-6 h-6 bg-gray-100 rounded flex items-center justify-center">
+                  <span className="text-gray-600 text-xs">+</span>
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Categories Sidebar (simplified) */}
+        <div className="text-meta text-gray-500 text-center">
+          {ECOMMERCE_STORE.categories.length} categories • {ECOMMERCE_STORE.priceRange}
+        </div>
+      </motion.div>
+      <motion.div
+        variants={codeOverlayVariants}
+        initial="hidden"
+        animate="visible"
+        className="absolute bottom-4 right-4 bg-gray-900 rounded-lg shadow-2xl p-4 w-full max-w-sm z-10"
+      >
+        <div className="flex items-center gap-2 mb-3">
+          <div className="flex gap-1.5">
+            <div className="w-3 h-3 rounded-full bg-red-500"></div>
+            <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
+            <div className="w-3 h-3 rounded-full bg-green-500"></div>
+          </div>
+        </div>
+        <div className="space-y-3">
+          <pre className="text-body-sm font-mono text-green-400">
+            <code>
+              {ECOMMERCE_CODE_SNIPPET.lines.map((line, index) => (
+                <div key={index} className={line === '' ? 'h-2' : ''}>
+                  {line}
+                </div>
+              ))}
+            </code>
+          </pre>
+          <div className="pt-3 border-t border-gray-700">
+            <div className="text-meta text-gray-400 mb-2">{ECOMMERCE_CODE_SNIPPET.console.title}</div>
+            <pre className="text-body-sm font-mono text-gray-300">
+              <code>
+                {ECOMMERCE_CODE_SNIPPET.console.lines.map((line, index) => (
+                  <div key={index}>{line}</div>
+                ))}
+              </code>
+            </pre>
+          </div>
+        </div>
+      </motion.div>
+    </div>
+  );
+
+  // Slide 3: Payment Link
+  const PaymentLinkSlide = () => (
+    <div className="relative w-full">
+      <motion.div
+        variants={cardVariants}
+        initial="hidden"
+        animate="visible"
+        className="relative bg-white rounded-2xl shadow-xl p-6 md:p-8"
+        style={{
+          boxShadow: '0 8px 24px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.05)',
+        }}
+      >
+        <div className="flex items-center justify-between mb-6">
+          <div className="flex items-center gap-2">
+            <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+              <span className="text-white font-bold text-body-sm">S</span>
+            </div>
+            <div>
+              <div className="text-gray-900 font-bold text-body-sm">squad</div>
+              <div className="text-gray-500 text-meta">By GTCO</div>
+            </div>
+          </div>
+        </div>
+
+        <div className="text-center mb-6">
+          <h3 className="title-russo-h3 text-h3 max-lg:text-[22px] font-bold text-gray-900 mb-2">
+            {PAYMENT_LINK_UI.title}
+          </h3>
+          <div className="text-3xl font-bold text-gray-900 mb-2">{PAYMENT_LINK_UI.amount}</div>
+          <p className="text-body-sm text-gray-600 mb-1">{PAYMENT_LINK_UI.description}</p>
+          <p className="text-meta text-gray-500">{PAYMENT_LINK_UI.merchant}</p>
+        </div>
+
+        <div className="space-y-3 mb-6">
+          {PAYMENT_LINK_UI.shareOptions.map((option, index) => (
+            <button
+              key={index}
+              className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg text-body-sm font-medium text-gray-700 hover:border-primary hover:text-primary transition-colors"
+            >
+              Share via {option}
+            </button>
+          ))}
+        </div>
+
+        <button className="w-full bg-primary hover:bg-primaryHover text-white font-medium py-3 px-6 rounded-lg text-body-sm transition-colors">
+          Pay Now
+        </button>
+      </motion.div>
+      <motion.div
+        variants={codeOverlayVariants}
+        initial="hidden"
+        animate="visible"
+        className="absolute top-1/2 right-0 -translate-y-1/2 translate-x-4 md:translate-x-8 bg-gray-900 rounded-lg shadow-2xl p-4 md:p-5 w-full max-w-sm z-10"
+      >
+        <div className="flex items-center gap-2 mb-3">
+          <div className="flex gap-1.5">
+            <div className="w-3 h-3 rounded-full bg-red-500"></div>
+            <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
+            <div className="w-3 h-3 rounded-full bg-green-500"></div>
+          </div>
+        </div>
+        <div className="space-y-3">
+          <pre className="text-body-sm font-mono text-green-400">
+            <code>
+              {PAYMENT_LINK_CODE_SNIPPET.lines.map((line, index) => (
+                <div key={index} className={line === '' ? 'h-2' : ''}>
+                  {line}
+                </div>
+              ))}
+            </code>
+          </pre>
+          <div className="pt-3 border-t border-gray-700">
+            <div className="text-meta text-gray-400 mb-2">
+              {PAYMENT_LINK_CODE_SNIPPET.console.title}
+            </div>
+            <pre className="text-body-sm font-mono text-gray-300">
+              <code>
+                {PAYMENT_LINK_CODE_SNIPPET.console.lines.map((line, index) => (
+                  <div key={index}>{line}</div>
+                ))}
+              </code>
+            </pre>
+          </div>
+        </div>
+      </motion.div>
+    </div>
+  );
+
+  const slides = [
+    { id: 'checkout', component: <CheckoutSlide /> },
+    { id: 'ecommerce', component: <EcommerceSlide /> },
+    { id: 'payment-link', component: <PaymentLinkSlide /> },
+  ];
+
+  const goToSlide = (index: number) => {
+    setCurrentSlide(index);
+  };
+
+  return (
+    <div className="relative w-full">
+      {/* Slider Container */}
+      <div className="relative overflow-hidden rounded-2xl">
+        <AnimatePresence mode="wait" custom={1}>
+          <motion.div
+            key={currentSlide}
+            custom={1}
+            variants={slideVariants}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            transition={{
+              x: { type: 'spring', stiffness: 300, damping: 30 },
+              opacity: { duration: 0.2 },
+            }}
+            className="w-full"
+          >
+            {slides[currentSlide].component}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      {/* Slider Dots/Indicators */}
+      <div className="flex items-center justify-center gap-2 mt-6">
+        {slides.map((_, index) => (
+          <button
+            key={index}
+            onClick={() => goToSlide(index)}
+            className={`transition-all duration-300 rounded-full ${
+              currentSlide === index
+                ? 'w-8 h-2 bg-primary'
+                : 'w-2 h-2 bg-gray-300 hover:bg-gray-400'
+            }`}
+            aria-label={`Go to slide ${index + 1}`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}

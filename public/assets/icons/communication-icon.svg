@@ -1,0 +1,13 @@
+<svg width="35" height="35" viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0.5" y="0.5" width="34" height="34" rx="7.5" fill="#F3E5F5" />
+    <rect x="0.5" y="0.5" width="34" height="34" rx="7.5" stroke="#0543c4" stroke-opacity="0.3" />
+    <g clip-path="url(#clip0_communication)">
+        <path d="M17.5 9.5C13.0817 9.5 9.5 12.5817 9.5 16.5C9.5 18.2183 10.2183 19.7817 11.4183 20.9183L10.5 25.5L15.5817 24.5817C16.7183 25.7817 18.2817 26.5 20 26.5C24.4183 26.5 28.5 23.4183 28.5 19.5C28.5 15.5817 24.4183 12.5 20 12.5H17.5V9.5ZM20 14.5C23.3137 14.5 26 16.6863 26 19.5C26 22.3137 23.3137 24.5 20 24.5C18.6863 24.5 17.4817 24.1183 16.5 23.4183L14.5 23.9183L15 21.9183C14.3 20.9367 13.9183 19.7317 13.9183 18.4183C13.9183 15.6045 16.6045 14.5 20 14.5Z" fill="#000000" />
+    </g>
+    <defs>
+        <clipPath id="clip0_communication">
+            <rect width="20" height="20" fill="white" transform="translate(7.5 7.5)" />
+        </clipPath>
+    </defs>
+</svg>
+

@@ -1,0 +1,97 @@
+{
+  "yearlyDiscount": 0.2,
+  "nodePrice": 5,
+  "tiers": [
+    {
+      "id": "foundation",
+      "name": "Foundation",
+      "tag": "Starter orgs",
+      "monthlyMin": 29,
+      "monthlyMax": 39,
+      "highlight": false,
+      "bestFor": "Replacing spreadsheets and manual reporting.",
+      "includedNodes": 3,
+      "included": [
+        "Up to 3 organizational nodes",
+        "Monthly reporting",
+        "Data Studio, Data Hub, Reports & Storage",
+        "Identity & Access (basic)",
+        "Compliance Calendar (basic)",
+        "Portal-based ingestion (self-service)",
+        "Standard support"
+      ],
+      "notIncluded": ["Payments Hub", "Workflows & Approvals", "AI Intelligence"],
+      "cta": { "label": "Start Foundation", "href": "/signup" },
+      "accent": "bg-[#FCE7F3] text-[#B20A57]"
+    },
+    {
+      "id": "growth",
+      "name": "Growth",
+      "tag": "Multi-branch",
+      "monthlyMin": 99,
+      "monthlyMax": 149,
+      "highlight": true,
+      "bestFor": "Accountability across multi-branch teams.",
+      "includedNodes": 15,
+      "included": [
+        "Up to 15 organizational nodes",
+        "Monthly + weekly reporting",
+        "Everything in Foundation",
+        "Workflows & Approvals",
+        "Compliance Calendar (full)",
+        "Communication Hub (emails + chat apps)",
+        "Payments Hub (collections only)",
+        "Multiple ingestion channels (limited)",
+        "Prebuilt operational reports"
+      ],
+      "notIncluded": ["Advanced AI Intelligence", "Remittances & returns", "Ecommerce"],
+      "cta": { "label": "Start Growth", "href": "/signup" },
+      "accent": "bg-[#E8F3FC] text-[#1B4B8D]"
+    },
+    {
+      "id": "enterprise",
+      "name": "Enterprise",
+      "tag": "Dioceses + federations",
+      "monthlyMin": 299,
+      "monthlyMax": 499,
+      "highlight": false,
+      "bestFor": "Operations at scale with governance and insight.",
+      "includedNodes": 9999,
+      "included": [
+        "Unlimited organizational nodes",
+        "Any reporting frequency (monthly, weekly, daily)",
+        "Payments Hub (collections, remittances, returns)",
+        "SABY Intelligence (AI insights & Q&A)",
+        "Advanced workflows",
+        "All ingestion channels",
+        "Audit & compliance controls",
+        "Full hierarchy & isolation",
+        "Priority support"
+      ],
+      "notIncluded": [],
+      "cta": { "label": "Talk to Sales", "href": "/contact" },
+      "accent": "bg-[#E6FAE9] text-[#166534]"
+    }
+  ],
+  "frequencies": [
+    { "id": "monthly", "label": "Monthly reporting", "multiplier": 1.0 },
+    { "id": "weekly", "label": "Weekly reporting", "multiplier": 1.3 },
+    { "id": "daily", "label": "Daily reporting", "multiplier": 1.8 }
+  ],
+  "channels": [
+    { "id": "whatsapp", "label": "WhatsApp", "price": 25 },
+    { "id": "telegram", "label": "Telegram", "price": 15 },
+    { "id": "webhook", "label": "Webhooks / API", "price": 25 },
+    { "id": "mobile", "label": "Mobile app ingestion", "price": 20 },
+    { "id": "email", "label": "Email ingestion", "price": 10 }
+  ],
+  "addons": {
+    "workflow": { "id": "workflow", "label": "Workflows & approvals", "price": 30 },
+    "templates": { "id": "templates", "label": "Module templates", "price": 20 },
+    "ai": [
+      { "id": "none", "label": "No AI", "price": 0 },
+      { "id": "starter", "label": "Starter", "price": 50 },
+      { "id": "advanced", "label": "Advanced", "price": 120 }
+    ]
+  }
+}

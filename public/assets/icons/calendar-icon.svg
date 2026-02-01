@@ -1,0 +1,13 @@
+<svg width="35" height="35" viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0.5" y="0.5" width="34" height="34" rx="7.5" fill="#FFF3E0" />
+    <rect x="0.5" y="0.5" width="34" height="34" rx="7.5" stroke="#0543c4" stroke-opacity="0.3" />
+    <g clip-path="url(#clip0_calendar)">
+        <path d="M10.5 10.5H24.5V24.5H10.5V10.5ZM12.5 8.5V12.5H22.5V8.5H12.5ZM8.5 12.5H26.5V26.5H8.5V12.5ZM10.5 14.5H12.5V16.5H10.5V14.5ZM14.5 14.5H16.5V16.5H14.5V14.5ZM18.5 14.5H20.5V16.5H18.5V14.5ZM22.5 14.5H24.5V16.5H22.5V14.5ZM10.5 18.5H12.5V20.5H10.5V18.5ZM14.5 18.5H16.5V20.5H14.5V18.5ZM18.5 18.5H20.5V20.5H18.5V18.5Z" fill="#000000" />
+    </g>
+    <defs>
+        <clipPath id="clip0_calendar">
+            <rect width="20" height="20" fill="white" transform="translate(7.5 7.5)" />
+        </clipPath>
+    </defs>
+</svg>
+
