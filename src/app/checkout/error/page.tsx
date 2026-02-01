@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -7,7 +8,7 @@ import NavigationBar from "@/components/waiting-list/NavigationBar";
 import Footer from "@/components/footer/Footer";
 import { Container, Section } from "@/components/ui";
 
-export default function CheckoutErrorPage() {
+function CheckoutErrorPageInner() {
   const searchParams = useSearchParams();
   const errorMessage =
     searchParams?.get("message") ||
@@ -126,5 +127,13 @@ export default function CheckoutErrorPage() {
 
       <Footer />
     </div>
+  );
+}
+
+export default function CheckoutErrorPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-white" />}>
+      <CheckoutErrorPageInner />
+    </Suspense>
   );
 }

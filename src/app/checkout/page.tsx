@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
 import NavigationBar from "@/components/waiting-list/NavigationBar";
@@ -18,7 +18,7 @@ const PLANS = {
   enterprise: { name: "Enterprise", price: 299, nodes: 9999 },
 };
 
-export default function CheckoutPage() {
+function CheckoutPageInner() {
   const searchParams = useSearchParams();
   const planId = (searchParams?.get("plan") || "growth") as keyof typeof PLANS;
   const plan = PLANS[planId] || PLANS.growth;
@@ -145,5 +145,13 @@ export default function CheckoutPage() {
 
       <Footer />
     </div>
+  );
+}
+
+export default function CheckoutPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-gray-50" />}>
+      <CheckoutPageInner />
+    </Suspense>
   );
 }
