@@ -3,7 +3,11 @@ RUN apk add --no-cache libc6-compat
 WORKDIR /app
 
 COPY package.json package-lock.json ./
-RUN npm ci
+ENV NPM_CONFIG_FETCH_RETRIES=5 \
+    NPM_CONFIG_FETCH_RETRY_MINTIMEOUT=20000 \
+    NPM_CONFIG_FETCH_RETRY_MAXTIMEOUT=120000 \
+    NPM_CONFIG_PROGRESS=false
+RUN npm ci --no-audit --progress=false
 
 FROM node:20-alpine AS builder
 RUN apk add --no-cache libc6-compat
